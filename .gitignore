@@ -1,0 +1,25 @@
+# Konfigurasi lokal
+.env
+.env.*
+!.env.example
+
+# File sistem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log dan backup
+*.log
+*.bak
+*.old
+*.tmp
+
+# Folder sementara
+tmp/
+temp/
+cache/
+
+# Database lokal dan file sensitif
+*.sqlite
+*.db
+.env.local
