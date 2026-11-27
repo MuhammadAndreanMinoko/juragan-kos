@@ -1,41 +1,18 @@
 # Juragan Kos
+Stack: PHP 8.1+ · MySQL 8 (PDO) · tanpa framework.
 
-Aplikasi pencarian dan pemesanan kos berbasis web.
+## Menjalankan
+1. `mysql -u root -p < database/schema.sql`
+2. Atur kredensial lewat env `JK_DB_USER`, `JK_DB_PASS` (atau ubah `config/config.php`).
+3. `php backend/create_admin.php "Admin" admin@contoh.com "sandi-kuat"`
+4. `php -S localhost:8000 -t public`
 
-## Teknologi
-- PHP 8.1+
-- MySQL 8
-- PDO
-- HTML, CSS, dan JavaScript
+## Struktur
+- `config/` konfigurasi + koneksi DB terpusat
+- `backend/` helpers (auth, CSRF, flash), `BookingService` (anti double booking)
+- `public/` halaman + `includes/` komponen reusable (header, footer, card)
+- `database/schema.sql` 13 tabel berelasi
 
-## Cara Menjalankan
-
-1. Buat database `juragan_kos` melalui phpMyAdmin.
-2. Import file `database/schema.sql`.
-3. Atur koneksi database melalui environment variable `JK_DB_HOST`, `JK_DB_NAME`, `JK_DB_USER`, dan `JK_DB_PASS`.
-4. Jalankan aplikasi menggunakan Apache melalui XAMPP.
-5. Buka `http://localhost/juragan-kos/public/`.
-
-## Struktur Project
-
-- `config/` - Konfigurasi dan koneksi database.
-- `backend/` - Fungsi backend, autentikasi, CSRF, dan BookingService.
-- `public/` - Halaman aplikasi dan komponen antarmuka.
-- `database/` - Struktur database dalam file SQL.
-
-## Status Pengembangan
-
-Fitur yang tercantum selesai:
-- Skema database.
-- Autentikasi dengan CSRF, rate limit, dan password hashing.
-- Halaman beranda.
-- Pencarian dan filter kos.
-- BookingService dengan pencegahan double booking.
-
-Fitur yang tercantum belum tersedia:
-- Detail kos.
-- Halaman booking dan pembayaran QR.
-- Favorit.
-- Ulasan.
-- Keluhan.
-- Dashboard pemilik dan admin.
+## Status
+Selesai: skema, auth (CSRF, rate limit, hash), beranda, pencarian + semua filter, booking service.
+Belum: detail kos, halaman booking/pembayaran QR, favorit, ulasan, keluhan, dashboard owner & admin.
