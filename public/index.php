@@ -11,20 +11,22 @@ $quotes = db()->query("SELECT r.rating, r.comment, u.name, p.name kos FROM revie
 include 'includes/header.php'; ?>
 
 <section class="hero2"><div class="wrap">
- <div class="copy">
-  <span class="eyebrow"><?= icon('shield',18) ?> Listing diverifikasi admin</span>
-  <h1>Temukan kos yang nyaman, <em>langsung dari pemiliknya.</em></h1>
-  <p>Bandingkan harga, fasilitas, dan ulasan penghuni sebelum memesan. Booking aman tanpa takut kamar terpesan ganda.</p>
-  <form class="searchbar" action="kos.php" role="search">
-   <span class="pin"><?= icon('pin') ?></span>
-   <label for="q" style="position:absolute;left:-9999px">Nama kos atau lokasi</label>
-   <input id="q" name="q" placeholder="Nama kos atau lokasi, mis. Pontianak" autocomplete="off">
-   <button class="btn">Cari kos</button></form>
-  <div class="quick"><span>Populer:</span>
-   <?php foreach ($cities ?: [] as $c): ?><a href="kos.php?q=<?= urlencode($c['city']) ?>"><?= e($c['city']) ?></a><?php endforeach; ?>
-   <a href="kos.php?type=putri">Kos putri</a><a href="kos.php?type=putra">Kos putra</a></div>
- </div>
+ <h1>Temukan kos yang nyaman, <em>langsung dari pemiliknya.</em></h1>
+ <p>Bandingkan harga, fasilitas, dan ulasan penghuni sebelum memesan.</p>
+ <form class="searchbar" action="kos.php" role="search">
+  <span class="pin"><?= icon('pin') ?></span>
+  <label for="q" style="position:absolute;left:-9999px">Nama kos atau lokasi</label>
+  <input id="q" name="q" placeholder="Nama kos atau lokasi, mis. Pontianak" autocomplete="off">
+  <button class="btn">Cari kos</button></form>
 </div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Lihat langsung isi kosnya</h2><p class="lead">Lorong, kamar tidur, dan kamar mandi: tahu kondisinya sebelum datang.</p>
+ <div class="gallery">
+  <figure class="g-big"><?= kos_photo('kos-lorong.jpg','Lorong kos dengan pintu kamar bernomor') ?><figcaption>Lorong &amp; pintu kamar</figcaption></figure>
+  <figure><?= kos_photo('kamar-tidur.jpg','Kamar tidur kos','kamar') ?><figcaption>Kamar tidur</figcaption></figure>
+  <figure><?= kos_photo('kamar-mandi.jpg','Kamar mandi kos','wc') ?><figcaption>Kamar mandi</figcaption></figure>
+ </div></div></section>
 
 <section class="band"><div class="wrap">
  <h2>Pilih sesuai kebutuhan</h2><p class="lead">Tiga kategori kos yang bisa langsung Anda telusuri.</p>

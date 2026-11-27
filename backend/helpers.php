@@ -52,3 +52,14 @@ function icon(string $n, int $size = 24): string {
     ];
     return '<svg class="ico" width="'.$size.'" height="'.$size.'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.($p[$n] ?? '').'</svg>';
 }
+
+/** Foto kos dari public/assets/img/. Jika file belum ada, tampilkan ilustrasi pengganti. */
+function kos_photo(string $file, string $alt, string $fallback = ''): string {
+    if (is_file(__DIR__ . '/../public/assets/img/' . $file))
+        return '<img src="assets/img/' . e($file) . '" alt="' . e($alt) . '" loading="lazy">';
+    $svg = [
+      'kamar' => '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi kamar tidur"><rect width="400" height="300" fill="#E9E2D0"/><rect y="215" width="400" height="85" fill="#B99A70"/><rect x="250" y="40" width="100" height="110" rx="6" fill="#BFD9E6"/><path d="M300 40v110M250 95h100" stroke="#E9E2D0" stroke-width="6"/><rect x="40" y="150" width="190" height="70" rx="8" fill="#0F5D4E"/><rect x="40" y="120" width="40" height="100" rx="8" fill="#0B3D33"/><rect x="90" y="132" width="60" height="26" rx="10" fill="#F4F1E8"/><rect x="40" y="185" width="190" height="35" rx="6" fill="#14705E"/><rect x="40" y="220" width="12" height="28" fill="#0B3D33"/><rect x="218" y="220" width="12" height="28" fill="#0B3D33"/><rect x="262" y="180" width="56" height="40" rx="4" fill="#8A6A44"/><rect x="284" y="150" width="12" height="30" fill="#F2B84B"/></svg>',
+      'wc' => '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi kamar mandi"><rect width="400" height="300" fill="#D5E3E8"/><g stroke="#B7CBD2" stroke-width="2"><path d="M0 60h400M0 120h400M0 180h400M0 240h400"/><path d="M80 0v300M160 0v300M240 0v300M320 0v300"/></g><rect y="250" width="400" height="50" fill="#9DB3B8"/><path d="M300 30h60v14h-60z" fill="#7C8F94"/><path d="M330 44v24" stroke="#7C8F94" stroke-width="6"/><g stroke="#6FA8C4" stroke-width="3" stroke-linecap="round"><path d="M312 80v22M330 84v26M348 80v22"/></g><rect x="90" y="120" width="70" height="60" rx="8" fill="#F4F1E8"/><rect x="82" y="176" width="86" height="22" rx="10" fill="#F4F1E8"/><path d="M100 198c0 40 10 52 25 52s25-12 25-52z" fill="#F4F1E8"/><rect x="262" y="168" width="14" height="82" fill="#7C8F94"/><circle cx="269" cy="160" r="10" fill="#F2B84B"/></svg>',
+    ];
+    return $svg[$fallback] ?? '';
+}
