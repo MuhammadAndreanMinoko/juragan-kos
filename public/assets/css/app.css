@@ -405,3 +405,5 @@ input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:
 .room-note.taken{background:var(--bad-bg);color:var(--bad)}
 .room-note.held{background:#FBEFD2;color:#7A5300}
 @media(max-width:1024px){.room-note{max-width:none}}
+
+.statement-sub{margin:28px 0 0;max-width:620px;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5;color:var(--on-slate-muted)}

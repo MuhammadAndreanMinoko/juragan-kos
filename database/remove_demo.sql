@@ -11,3 +11,5 @@ DELETE FROM bookings WHERE tenant_id IN (SELECT id FROM users WHERE email IN ('s
 DELETE FROM users WHERE email IN ('pemilik@juragankos.test','sari@juragankos.test','budi@juragankos.test','rina@juragankos.test');
 COMMIT;
 SELECT (SELECT COUNT(*) FROM properties) AS sisa_kos, (SELECT COUNT(*) FROM bookings) AS sisa_booking, (SELECT COUNT(*) FROM users) AS sisa_pengguna;
+-- Pemeriksaan: admin demo harus masih ada, akun dummy lain sudah hilang
+SELECT id, name, email, role FROM users WHERE email LIKE '%@juragankos.test';

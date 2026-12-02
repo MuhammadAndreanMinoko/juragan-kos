@@ -64,7 +64,8 @@ include 'includes/header.php'; ?>
 
 <section class="sec dark"><div class="wrap">
  <p class="eyebrow" style="color:var(--on-slate-muted)">Kenapa Juragan Kos</p>
- <p class="statement">Kamar yang sudah dipesan <mark>tidak bisa dipesan orang lain</mark> pada periode yang sama.</p>
+ <p class="statement"><mark>Kepastian kamar</mark> dalam setiap pemesanan.</p>
+ <p class="statement-sub">Ketersediaan kamar diperbarui secara otomatis setelah pemesanan berhasil.</p>
  <div class="feat">
   <div><span class="badge"><?= icon('shield', 24) ?></span><h3>Listing terverifikasi</h3><p>Setiap kos ditinjau admin sebelum tayang.</p></div>
   <div><span class="badge"><?= icon('calendar', 24) ?></span><h3>Anti pesan ganda</h3><p>Satu kamar, satu penyewa untuk setiap periode sewa.</p></div>
