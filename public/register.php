@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../backend/helpers.php';
 $title = 'Daftar'; $err = [];
-$role = ($_GET['role'] ?? $_POST['role'] ?? '') === 'owner' ? 'owner' : 'tenant';
+$role = ($_POST['role'] ?? $_GET['role'] ?? '') === 'owner' ? 'owner' : 'tenant';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $name = trim($_POST['name'] ?? ''); $email = strtolower(trim($_POST['email'] ?? '')); $phone = trim($_POST['phone'] ?? ''); $pw = $_POST['password'] ?? '';
@@ -20,16 +20,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($role === 'owner') $pdo->prepare("INSERT INTO owner_profiles (user_id) VALUES (?)")->execute([$id]);
         $pdo->commit();
         session_regenerate_id(true); $_SESSION['uid'] = $id;
-        flash('Akun berhasil dibuat. Selamat datang!'); redirect('index.php');
+        flash('Akun berhasil dibuat. Selamat datang!'); redirect($role === 'owner' ? 'owner/index.php' : 'index.php');
     }
 }
 function field($n,$l,$t='text'){ global $err; $v = $t==='password' ? '' : e($_POST[$n] ?? '');
   echo "<label for=\"$n\">$l</label><input id=\"$n\" name=\"$n\" type=\"$t\" value=\"$v\" required".(isset($err[$n])?" aria-invalid=\"true\" aria-describedby=\"{$n}-e\"":"").">";
-  if (isset($err[$n])) echo "<div id=\"{$n}-e\" class=\"muted\" style=\"color:var(--bad)\">".e($err[$n])."</div>"; }
+  if (isset($err[$n])) echo "<div id=\"{$n}-e\" class=\"field-err\">".e($err[$n])."</div>"; }
 include 'includes/header.php'; ?>
-<form class="form" method="post"><h1 style="margin-top:0"><?= $role==='owner' ? 'Daftar pemilik kos' : 'Buat akun' ?></h1>
-<?= csrf_field() ?><input type="hidden" name="role" value="<?= $role ?>">
+<div class="auth">
+<form class="form in-auth" method="post"><h1>Buat akun</h1><p class="muted" style="margin:0 0 8px;text-align:left">Pilih dulu tujuan Anda, lalu isi data di bawah.</p>
+<?= csrf_field() ?>
+<fieldset class="rolepick"><legend>Saya ingin</legend>
+<div class="rolegrid">
+ <label class="rolecard"><input type="radio" name="role" value="tenant" <?= $role === 'tenant' ? 'checked' : '' ?>><span><strong>Mencari kos</strong><small>Cari, simpan, dan pesan kamar</small></span></label>
+ <label class="rolecard"><input type="radio" name="role" value="owner" <?= $role === 'owner' ? 'checked' : '' ?>><span><strong>Memasang kos</strong><small>Kelola kamar dan booking</small></span></label>
+</div></fieldset>
 <?php field('name','Nama lengkap'); field('email','Email','email'); field('phone','Nomor HP','tel'); field('password','Kata sandi (min. 8 karakter)','password'); ?>
-<button class="btn" style="width:100%;margin-top:24px">Daftar</button>
+<button class="btn" style="width:100%;margin-top:28px">Daftar</button>
 <p class="muted">Sudah punya akun? <a href="login.php">Masuk</a></p></form>
+<div class="auth-photo"><img src="assets/img/kos-teras.jpg" alt="Teras kamar kos dengan pintu terbuka dan pohon kamboja" width="459" height="668"></div>
+</div>
 <?php include 'includes/footer.php';

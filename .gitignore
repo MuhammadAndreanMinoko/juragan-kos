@@ -23,3 +23,13 @@ cache/
 *.sqlite
 *.db
 .env.local
+
+# File unggahan pengguna
+public/uploads/proofs/*
+!public/uploads/proofs/.gitkeep
+
+public/uploads/props/*
+!public/uploads/props/.gitkeep
+
+public/uploads/qr/*
+!public/uploads/qr/.gitkeep

@@ -21,7 +21,9 @@ $sql = "SELECT p.*, MIN(r.price_monthly) min_price, (SELECT path FROM property_i
 $s = db()->prepare($sql); $s->execute($a); $rows = $s->fetchAll();
 $facilities = db()->query("SELECT * FROM facilities ORDER BY name")->fetchAll();
 include 'includes/header.php'; ?>
+<div class="page-head"><p class="eyebrow">Pencarian</p><h1>Cari kos</h1></div>
 <div class="layout">
+<details class="fbox" open><summary>Filter pencarian</summary>
 <form class="filters" method="get" aria-label="Filter pencarian">
 <label for="q">Nama / lokasi</label><input id="q" name="q" value="<?= e($q) ?>">
 <label for="min">Harga minimum (Rp)</label><input id="min" type="number" min="0" step="50000" name="min" value="<?= $min ?: '' ?>">
@@ -30,12 +32,12 @@ include 'includes/header.php'; ?>
 <?php foreach (['putra','putri','campur'] as $t): ?><option value="<?= $t ?>" <?= $type===$t?'selected':'' ?>><?= ucfirst($t) ?></option><?php endforeach; ?></select>
 <label for="dur">Durasi sewa (bulan)</label><select id="dur" name="dur"><option value="">Bebas</option>
 <?php foreach ([1,3,6,12] as $d): ?><option value="<?= $d ?>" <?= $dur===$d?'selected':'' ?>><?= $d ?> bulan</option><?php endforeach; ?></select>
-<fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600">Fasilitas</legend>
+<fieldset><legend>Fasilitas</legend>
 <?php foreach ($facilities as $f): ?><label class="check"><input type="checkbox" name="fac[]" value="<?= $f['id'] ?>" <?= in_array((int)$f['id'],$fac,true)?'checked':'' ?>><?= e($f['name']) ?></label><?php endforeach; ?></fieldset>
 <label class="check" style="margin-top:14px"><input type="checkbox" name="avail" <?= $avail?'checked':'' ?>>Hanya kamar tersedia</label>
 <label for="sort">Urutkan</label><select id="sort" name="sort">
 <?php foreach (['new'=>'Terbaru','cheap'=>'Harga terendah','pricey'=>'Harga tertinggi','popular'=>'Terpopuler'] as $k=>$v): ?><option value="<?= $k ?>" <?= $sort===$k?'selected':'' ?>><?= $v ?></option><?php endforeach; ?></select>
-<button class="btn" style="width:100%;margin-top:20px">Terapkan filter</button></form>
-<section aria-live="polite"><p class="muted"><?= count($rows) ?> kos ditemukan</p>
-<?php if (!$rows): ?><p>Tidak ada kos yang cocok. Coba longgarkan filter.</p><?php else: ?><div class="grid"><?php foreach ($rows as $p) include 'includes/card.php'; ?></div><?php endif; ?></section></div>
+<button class="btn full">Terapkan filter</button></form></details>
+<section aria-live="polite"><div class="results-head"><p class="muted"><strong style="color:var(--ink)"><?= count($rows) ?></strong> kos ditemukan</p><?php if ($q !== '' || $type || $min || $max || $dur || $avail || $fac): ?><a class="ulink muted" href="kos.php">Hapus semua filter</a><?php endif; ?></div>
+<?php if (!$rows): ?><div class="empty"><p>Tidak ada kos yang cocok. Coba longgarkan filter.</p><a class="btn ghost" href="kos.php">Tampilkan semua kos</a></div><?php else: ?><div class="grid"><?php foreach ($rows as $p) include 'includes/card.php'; ?></div><?php endif; ?></section></div>
 <?php include 'includes/footer.php';

@@ -1,6 +1,6 @@
 <a class="card" href="detail.php?id=<?= (int)$p['id'] ?>">
-<?php if ($p['cover']): ?><img class="ph" loading="lazy" src="<?= e($p['cover']) ?>" alt="Foto <?= e($p['name']) ?>"><?php else: ?><div class="ph" role="img" aria-label="Belum ada foto"></div><?php endif; ?>
+<div class="frame"><?php if ($p['cover']): ?><img class="ph" loading="lazy" width="800" height="600" src="<?= e($p['cover']) ?>" alt="Foto <?= e($p['name']) ?>"><?php else: ?><div class="ph" role="img" aria-label="Belum ada foto"><?= icon('key', 36) ?></div><?php endif; ?></div>
 <div class="body"><span class="tag"><?= e(ucfirst($p['type'])) ?></span>
-<h3 style="margin:8px 0 2px;font-size:1.05rem"><?= e($p['name']) ?></h3>
-<div class="muted"><?= e($p['district'] ? $p['district'] . ', ' : '') . e($p['city']) ?></div>
-<div class="price" style="margin-top:8px"><?= $p['min_price'] ? 'Mulai ' . rupiah((int)$p['min_price']) . '/bln' : 'Harga belum diatur' ?></div></div></a>
+<h3><?= e($p['name']) ?></h3>
+<p class="loc"><?= icon('pin', 16) ?><span><?= e($p['district'] ? $p['district'] . ', ' : '') . e($p['city']) ?></span></p>
+<div class="price"><?= $p['min_price'] ? '<small>Mulai</small> ' . rupiah((int)$p['min_price']) . ' <small>/bln</small>' : '<small>Harga belum diatur</small>' ?></div></div></a>

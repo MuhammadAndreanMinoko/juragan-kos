@@ -17,10 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 include 'includes/header.php'; ?>
-<form class="form" method="post"><h1 style="margin-top:0">Masuk</h1><?= csrf_field() ?>
+<div class="auth">
+<form class="form in-auth" method="post"><h1>Masuk</h1><p class="muted" style="margin:0 0 8px;text-align:left">Lanjutkan ke akun Juragan Kos Anda.</p><?= csrf_field() ?>
 <?php if ($error): ?><div class="flash error" role="alert"><?= e($error) ?></div><?php endif; ?>
 <label for="email">Email</label><input id="email" name="email" type="email" required value="<?= e($_POST['email'] ?? '') ?>" autocomplete="username">
 <label for="password">Kata sandi</label><input id="password" name="password" type="password" required autocomplete="current-password">
-<button class="btn" style="width:100%;margin-top:24px">Masuk</button>
+<button class="btn" style="width:100%;margin-top:28px">Masuk</button>
 <p class="muted">Belum punya akun? <a href="register.php">Daftar</a></p></form>
+<div class="auth-photo"><img src="assets/img/kos-teras.jpg" alt="Teras kamar kos dengan pintu terbuka dan pohon kamboja" width="459" height="668"></div>
+</div>
 <?php include 'includes/footer.php';
