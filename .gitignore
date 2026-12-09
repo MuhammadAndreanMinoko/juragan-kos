@@ -1,0 +1,17 @@
+# Unggahan pengguna (foto kos, bukti bayar, QR e-wallet) jangan ikut ke repo
+public/uploads/*
+!public/uploads/*/
+public/uploads/*/*
+!public/uploads/*/.gitkeep
+
+# Konfigurasi lokal dan rahasia
+.env
+.env.*
+config/config.local.php
+
+# Log, editor, dan sistem operasi
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
